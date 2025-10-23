@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Adopciones</title>
+</head>
+<body class="clickable-rows">
+    <header>
+        <h1>Listado de Avisos de Adopción</h1>
+    </header>
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha Publicación</th>
+                    <th>Fecha Entrega</th>
+                    <th>Comuna</th>
+                    <th>Sector</th>
+                    <th>Cantidad</th>
+                    <th>Tipo</th>
+                    <th>Edad</th>
+                    <th>Nombre Contacto</th>
+                    <th>Total Fotos</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aviso in avisos %}
+                <tr onclick="location.href='{{ url_for('infoadop', id=aviso.id) }}'">
+                    <td>{{ aviso.fecha_ingreso.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ aviso.fecha_entrega.strftime('%Y-%m-%d %H:%M') if aviso.fecha_entrega else '-' }}</td>
+                    <td>{{ aviso.comuna.nombre }}</td>
+                    <td>{{ aviso.sector or '-' }}</td>
+                    <td>{{ aviso.cantidad }}</td>
+                    <td>{{ aviso.tipo.title() }}</td>
+                    <td>{{ aviso.edad }} {{ 'años' if aviso.unidad_medida=='a' else 'meses' }}</td>
+                    <td>{{ aviso.nombre }}</td>
+                    <td>{{ aviso.fotos|length }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            {% for p in range(1, total_pages + 1) %}
+                <a href="{{ url_for('listado', page=p) }}" class="{% if p == page %}active{% endif %}">{{ p }}</a>
+            {% endfor %}
+        </div>
+    </main>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</body>
+</html>

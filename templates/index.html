@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Adopción de Mascotas - Portada</title>
+</head>
+<body>
+    <header>
+        <h1>Sistema de Adopción de Mascotas</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('agregar') }}">Agregar aviso de adopción</a></li>
+            <li><a href="{{ url_for('listado') }}">Ver listado de adopciones</a></li>
+            <li><a href="{{ url_for('estadisticas') }}">Ver estadisticas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Últimos 5 avisos de adopción</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha publicación</th>
+                    <th>Comuna</th>
+                    <th>Sector</th>
+                    <th>Cantidad</th>
+                    <th>Tipo</th>
+                    <th>Edad</th>
+                    <th>Foto</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aviso in avisos %}
+                <tr>
+                    <td>{{ aviso.fecha_ingreso.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ aviso.comuna.nombre }}</td>
+                    <td>{{ aviso.sector or '-' }}</td>
+                    <td>{{ aviso.cantidad }}</td>
+                    <td>{{ aviso.tipo.title() }}</td>
+                    <td>{{ aviso.edad }} {{ 'años' if aviso.unidad_medida == 'a' else 'meses' }}</td>
+                    <td>
+                        {% if aviso.fotos %}
+                        <img src="{{ url_for('static', filename='img/' + aviso.fotos[0].nombre_archivo) }}" 
+                             alt="Foto" width="240" height="240">
+                        {% else %}
+                        Sin foto
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</body>
+</html>

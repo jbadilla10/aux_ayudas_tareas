@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Adopción</title>
+
+</head>
+<body>
+
+    <header>
+        <h1>Información del Aviso de Adopción</h1>
+    </header>
+
+    <main>
+        {% if aviso %}
+        <h2>Detalles del Aviso</h2>
+
+        <div class="info-bloque">
+            <p><strong>Fecha de publicación:</strong> {{ aviso.fecha_ingreso.strftime('%Y-%m-%d %H:%M') }}</p>
+            <p><strong>Fecha de entrega:</strong>
+                {{ aviso.fecha_entrega.strftime('%Y-%m-%d %H:%M') if aviso.fecha_entrega else '-' }}
+            </p>
+            <p><strong>Región:</strong> {{ aviso.comuna.region.nombre }}</p>
+            <p><strong>Comuna:</strong> {{ aviso.comuna.nombre }}</p>
+            <p><strong>Sector:</strong> {{ aviso.sector or '-' }}</p>
+            <p><strong>Tipo de mascota:</strong> {{ aviso.tipo.title() }}</p>
+            <p><strong>Cantidad:</strong> {{ aviso.cantidad }}</p>
+            <p><strong>Edad:</strong> {{ aviso.edad }} {{ 'años' if aviso.unidad_medida == 'a' else 'meses' }}</p>
+        </div>
+
+        <h2>Descripción</h2>
+        <p>{{ aviso.descripcion or 'Sin descripción disponible.' }}</p>
+
+        <h2>Contacto</h2>
+        <div class="info-bloque">
+            <p><strong>Nombre:</strong> {{ aviso.nombre }}</p>
+            <p><strong>Email:</strong> {{ aviso.email }}</p>
+            <p><strong>Celular:</strong> {{ aviso.celular }}</p>
+
+            {% if aviso.contactos %}
+                {% for c in aviso.contactos %}
+                    <p><strong>{{ c.nombre.title() }}:</strong> {{ c.identificador }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+        {% else %}
+            <p>No se encontró el aviso solicitado.</p>
+        {% endif %}
+
+        <h2>Fotos</h2>
+        <div class="foto-galeria">
+            {% if aviso.fotos %}
+                {% for foto in aviso.fotos %}
+                <img src="{{ url_for('static', filename=foto.ruta_archivo) }}" alt="Foto de {{ aviso.tipo }}">
+                {% endfor %}
+            {% else %}
+                <p>No hay fotos disponibles.</p>
+            {% endif %}
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('portada') }}">Inicio</a></li>
+                <li><a href="{{ url_for('listado') }}">Volver al listado</a></li>
+            </ul>
+        </nav>
+    </main>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/infoadopcion.css') }}">
+    <script src="{{ url_for('static', filename='js/imagen-grande.js') }}"></script>
+
+</body>
+</html>

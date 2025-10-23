@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Aviso de Adopción</title>
+</head>
+<body>
+    <header>
+        <h1>Agregar Aviso de Adopción</h1>
+    </header>
+
+    <main>
+        <div id="val-box" hidden style="border-left: 5px solid; padding: 10px; margin-bottom: 20px;">
+            <p id="val-msg"></p>
+            <ul id="val-list"></ul>
+        </div>
+
+        <form name="Aviso" method="post" enctype="multipart/form-data">
+            <h2>¿Dónde?:</h2>
+            <label for="seleccion-region">Región:</label>
+            <select name="seleccion-region" id="seleccion-region" required>
+                <option value="">Seleccione una región</option>
+                {% for region in regiones %}
+                <option value="{{ region.id }}">{{ region.nombre }}</option>
+                {% endfor %}
+            </select><br>
+
+            <label for="seleccion-comuna">Comuna:</label>
+            <select name="seleccion-comuna" id="seleccion-comuna" required>
+                <option value="">Seleccione una comuna</option>
+            </select><br>
+
+            <label for="sector">Sector:</label>
+            <input type="text" name="sector" id="sector" maxlength="100"><br>
+
+            <h2>Contacto:</h2>
+            <label for="nombre">Nombre:</label>
+            <input type="text" name="nombre" id='nombre' minlength="3" maxlength="200" required><br>
+        
+            <label for="email">Email:</label>
+            <input type="email" name="email" id='email' maxlength="100" required><br>
+
+            <label for="phone">Número de celular:</label>
+            <input type="text" name="phone" id='phone'><br>
+
+            <label for="contacto">Contactar por (máximo 5):</label>
+            <select name="contacto" id='contacto' multiple>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="telegram">Telegram</option>
+                <option value="X">X</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">Tiktok</option>
+                <option value="otra">Otra</option>
+            </select>
+            <div id="ids-contacto"></div>
+            <br>
+
+            <h2>¿Qué mascota ofrece en adopción?:</h2>
+            <label for="tipo-mascota">Tipo:</label>
+            <select name="tipo-mascota" id="tipo-mascota" required>
+                <option value="">Seleccione </option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+            </select><br>
+
+            <label for="cantidad-mascotas">Cantidad:</label>
+            <input type="number" name="cantidad-mascotas" id="cantidad-mascotas" min="1" step="1"><br>
+
+            <label for="edad-mascotas">Edad:</label>
+            <input type="number" name="edad-mascotas" id="edad-mascotas" min="1" step="1"><br>
+
+            <label for="formato-edad">Unidad medida edad:</label>
+            <select name="formato-edad" id="formato-edad" required>
+                <option value="">Seleccione </option>
+                <option value="meses">Meses</option>
+                <option value="años">Años</option>
+            </select><br>
+
+            <label for="fecha-entrega">Fecha disponible para entrega:</label>
+            <input type="datetime-local" name="fecha-entrega" id="fecha-entrega"><br>
+
+            <label for="descripcion">Descripción:</label>
+            <textarea name="descripcion" id="descripcion" cols="50" rows="10"></textarea><br>
+        
+            <h2>Fotos:</h2>
+            <div id="fotos-container">
+                <input type="file" id="foto" name="foto" accept="image/*">
+                <button type="button" id="agregar-foto">Agregar otra foto</button>
+            </div>
+            <br>
+
+            <button type="submit" id="submit-btn">Agregar este aviso de adopción</button>
+        </form>
+    </main>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/seleccion-comuna.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/validaciones-form.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/fecha.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/agregarfoto.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/seleccionar-contacto.js') }}"></script>
+    
+
+
+</body>
+</html>

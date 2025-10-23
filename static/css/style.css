@@ -1,0 +1,271 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Encabezado del título */
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* Botones para re dirigir a los html */
+
+nav {
+    margin: 20px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    gap: 15px;              
+    padding: 0;
+    margin: 0;
+}
+
+nav ul.fila {
+    flex-direction: row; 
+    justify-content: center; 
+}
+
+nav a {
+    display: block;
+    padding: 12px 25px;
+    background-color: #0056b3; 
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+/* Formato para el contenido principal  */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Tablas */
+table {
+    width: 105%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+/* Formulario */
+form label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+input, select, textarea, button {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+/* Imágenes */
+img {
+    border-radius: 4px;
+}
+
+/* Enlaces (en estadísticas) */
+a {
+    color: #007bff;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Vista de las validaciones */
+
+#val-box {
+    background-color: #ffdddd;
+    border-left: 6px solid #f44336;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+#val-box h2 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+}
+
+#val-list {
+    padding-left: 20px;
+    margin: 0;
+    list-style-type: disc;
+    color: #000000;
+}
+/* informacion de adopcion */
+
+.foto-galeria img {
+    width: 320px;
+    height: 240px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* que cambie el cursor en las tablas */
+.clickable-rows tr { 
+    cursor: pointer; 
+}
+
+/* agrandar foto original */
+
+/* imagen original con el formato 320x240 */
+.foto-galeria img {
+    width: 320px;
+    height: 240px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* Capa flotante donde aparecerá la foto nueva*/
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Contenedor de imagenes */
+.contenedor-imagen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Imagen ampliada formato 800x600 */
+.contenedor-imagen img {
+    width: 800px;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* Botón cerrar */
+.btn-cerrar {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Estadisticas */
+
+.grafico {
+    margin: 20px 0;
+    text-align: center;
+}
+.grafico img {
+    width: 400px;
+    height: auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+    background: #fff;
+}
+.volver {
+    display: block;
+    margin: 30px auto;
+    text-align: center;
+}
+
+
+/* Contenedor de la paginación */
+.pagination {
+    text-align: center;       
+    margin-top: 20px;
+}
+
+/* Cada número de página */
+.pagination a {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    line-height: 1;           
+    vertical-align: middle;  
+    font-weight: normal;
+}
+
+/* Página activa */
+.pagination a.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #0056b3;
+}
+
+
+

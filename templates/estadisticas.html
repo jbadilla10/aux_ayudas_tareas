@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estadísticas</title>
+</head>
+<body>
+  <header>
+    <h1>Estadísticas</h1>
+  </header>
+  
+  <main>
+    <div class="grafico">
+      <h2>Cantidad de avisos por día</h2>
+      <img src="../img/grafico_lineas.png" alt="Gráfico de líneas">
+    </div>
+
+    <div class="grafico">
+      <h2>Avisos por tipo de mascota</h2>
+      <img src="../img/grafico_torta.png" alt="Gráfico de torta">
+    </div>
+
+    <div class="grafico">
+      <h2>Avisos por mes (Gatos vs Perros)</h2>
+      <img src="../img/grafico_barras.png" alt="Gráfico de barras">
+    </div>
+
+    <div class="volver">
+      <a href="indextarea1.html">Volver a la portada</a>
+    </div>
+  </main>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</body>
+</html>
